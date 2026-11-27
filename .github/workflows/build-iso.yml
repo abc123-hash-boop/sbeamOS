@@ -1,0 +1,109 @@
+name: Build SbeamOS ISO
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sbeamos-iso-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build amd64 Live ISO
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Free unused runner disk space
+        shell: bash
+        run: |
+          set -euxo pipefail
+          # Keep the Ubuntu toolchain and GitHub runner intact; remove large
+          # SDKs that are not used by this Debian/Ubuntu image build.
+          sudo rm -rf \
+            /usr/local/lib/android/sdk \
+            /usr/share/dotnet \
+            /opt/ghc \
+            /usr/local/share/powershell \
+            /usr/local/share/chromium
+          sudo apt-get clean
+          df -h /
+
+      - name: Install host build dependencies
+        shell: bash
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            debootstrap \
+            squashfs-tools \
+            grub-common \
+            grub-pc-bin \
+            grub-efi-amd64-bin \
+            xorriso \
+            mtools \
+            dosfstools \
+            ca-certificates \
+            curl \
+            wget
+          df -h /
+
+      - name: Bootstrap Ubuntu 26.04 RootFS
+        run: sudo ./download.sh
+
+      - name: Install SbeamOS into RootFS
+        run: sudo ./chroot.sh
+
+      - name: Build hybrid BIOS/UEFI ISO
+        shell: bash
+        run: |
+          set -euxo pipefail
+          VERSION="$(tr -d '\r\n' < VERSION)"
+          test -n "$VERSION"
+          sudo ./build-iso.sh "build/SbeamOS-${VERSION}-amd64.iso"
+          sudo chown "$USER":"$(id -gn)" "build/SbeamOS-${VERSION}-amd64.iso"
+          sha256sum "build/SbeamOS-${VERSION}-amd64.iso" | tee "build/SbeamOS-${VERSION}-amd64.iso.sha256"
+          df -h /
+
+      - name: Upload ISO build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SbeamOS-${{ github.ref_name }}-amd64-ISO
+          path: |
+            build/SbeamOS-*-amd64.iso
+            build/SbeamOS-*-amd64.iso.sha256
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+      - name: Publish GitHub Release for version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ISO="$(find build -maxdepth 1 -type f -name 'SbeamOS-*-amd64.iso' -print -quit)"
+          CHECKSUM="${ISO}.sha256"
+          test -s "$ISO"
+          test -s "$CHECKSUM"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$ISO" "$CHECKSUM" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$ISO" "$CHECKSUM" \
+              --title "SbeamOS ${GITHUB_REF_NAME}" \
+              --generate-notes
+          fi
