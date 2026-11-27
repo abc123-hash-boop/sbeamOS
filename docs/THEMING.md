@@ -1,23 +1,27 @@
-# SbeamOS Aurora theme
+# SbeamOS Nova GNOME theme
 
-SbeamOS Aurora is the first-party visual identity for the SbeamOS GNOME desktop. The GTK theme, libadwaita overrides, GNOME Shell stylesheet, icon theme metadata, and branded SVG icons are maintained in this repository; no third-party desktop theme is downloaded or installed.
+SbeamOS Nova is the first-party GNOME visual identity. It is an original theme maintained in this repository, not a recolor or download of a third-party theme.
 
 ## Design language
 
-- **Palette:** Aurora blue (`#2878e5`) for primary actions, pale cloud surfaces (`#f4f7fc`), white content cards, and deep slate text (`#17243a`).
-- **GTK 3:** native CSS styling for headers, buttons, entries, sidebars, selections, menus, tooltips, and progress controls.
-- **GTK 4 / libadwaita:** matching system color tokens and surface refinements seeded for new Live users.
-- **GNOME Shell:** dark translucent top panel, blue interaction states, rounded popup surfaces, and a matching overview search field.
-- **Icons:** SbeamOS icon theme inherits the complete Adwaita set and supplies original blue folder and SbeamOS app marks.
-- **Desktop layout:** Ubuntu Dock remains at the bottom; DING provides desktop icons. Window controls are placed on the left.
-
-## Optional extensions and tools
-
-Blur my Shell provides configurable blur effects. Kiwi Menu provides an alternate top-bar menu. These are independent GNOME extensions, not the theme itself. GNOME Tweaks and Extension Manager are intentionally installed so users can customize the desktop and manage extensions.
+- **Identity:** quiet, technical, precise; graphite surfaces with an arctic-cyan accent.
+- **Dark palette:** graphite window surfaces (`#182329`), deeper content surfaces (`#111a1f`), raised surfaces (`#223139`), cool text (`#e6eff1`), and cyan accent (`#55c7d0` / `#087f8c`).
+- **Light palette:** cool mist background (`#f3f6f8`), white content surfaces, deep graphite text, and the same restrained cyan accent.
+- **GTK 3:** native theme CSS for headers, buttons, entries, sidebars, selections, menus, progress controls, and tooltips, with light and dark variants.
+- **GTK 4 / libadwaita:** user stylesheet overrides the system color tokens and selected surfaces while retaining native widget behavior.
+- **GNOME Shell:** dark graphite panel and menus, subtle cyan interaction states, and coordinated overview search and dock surfaces.
+- **Icons:** retain the complete Adwaita icon set for application coverage and visual consistency.
 
 ## Source files
 
-- `scripts/chroot/18-sbeamos-aurora-theme.sh` — installs the first-party Aurora theme and icon assets, then installs the pinned extensions.
-- `scripts/chroot/09-gnome-desktop-defaults.sh` — enables the theme and configures the initial desktop layout.
+- `scripts/chroot/18-sbeamos-theme.sh` installs the original theme assets.
+- `scripts/chroot/09-gnome-desktop-defaults.sh` selects SbeamOS, enables its GNOME Shell theme extension, and sets the initial dark appearance.
 
-The third-party extension license notices and source revisions are installed under `/usr/share/doc/sbeamos-theme-licenses/`.
+GTK 4/libadwaita applications use their supported color-scheme preference and per-user stylesheet overrides; they are not treated as ordinary GTK 3 themes.
+
+## Windows 11-style Start menu
+
+SbeamOS uses the official ArcMenu GNOME Shell extension with its **11** layout. The layout provides a top search field, a pinned application grid, a recommended/frequent applications area, an All Apps view, and account/power controls. SbeamOS changes the frequent-applications heading to **Recommended**, applies the Nova graphite/cyan palette, and uses a four-pane Start glyph. The bottom Ubuntu Dock remains enabled and fixed.
+
+- `scripts/chroot/20-arcmenu-start-menu.sh` selects the newest ArcMenu release supported by the target GNOME Shell version, installs it system-wide, and seeds its dconf defaults.
+- The legacy `kiwimenu@kemma` extension is removed; ArcMenu is the enabled application menu.

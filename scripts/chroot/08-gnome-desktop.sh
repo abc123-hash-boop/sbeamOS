@@ -22,6 +22,12 @@ apt-get install --yes --no-install-recommends \
   gnome-shell-ubuntu-extensions \
   gnome-shell-extension-manager \
   gnome-shell-extension-user-theme \
+  curl \
+  libgnome-menu-3-0 \
+  gir1.2-gmenu-3.0 \
+  jq \
+  unzip \
+  libglib2.0-bin \
   gnome-tweaks \
   nautilus \
   gvfs \
