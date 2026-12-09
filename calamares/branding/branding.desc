@@ -1,0 +1,35 @@
+# SbeamOS installer branding.
+---
+componentName: sbeamos
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 1040px,700px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+
+strings:
+  productName: SbeamOS
+  shortProductName: SbeamOS
+  version: alpha-3
+  shortVersion: alpha-3
+  versionedName: SbeamOS alpha-3
+  shortVersionedName: SbeamOS alpha-3
+  bootloaderEntryName: SbeamOS
+  productUrl: https://github.com/abc123-hash-boop/sbeamOS
+  supportUrl: https://github.com/abc123-hash-boop/sbeamOS/issues
+  knownIssuesUrl: https://github.com/abc123-hash-boop/sbeamOS/issues
+
+images:
+  productIcon: sbeamos-mark.svg
+  productLogo: sbeamos-mark.svg
+
+slideshow: show.qml
+slideshowAPI: 2
+
+style:
+  sidebarBackground: "#17243a"
+  sidebarText: "#e8eef8"
+  sidebarTextSelect: "#ffffff"
+  sidebarTextHighlight: "#3478d4"

@@ -5,7 +5,7 @@ log() {
   printf '[INFO] %s\n' "$*"
 }
 
-log "Removing Ubuntu update-manager and dynamic MOTD configuration..."
+log "Removing Ubuntu update-manager and stock dynamic MOTD snippets..."
 
 rm -rf -- /etc/update-manager/ /etc/update-motd.d/
 

@@ -1,0 +1,64 @@
+QWidget {
+    font-family: "Ubuntu";
+    color: #17243a;
+}
+
+QMainWindow {
+    background: #f4f7fb;
+}
+
+QPushButton {
+    background-color: #3478d4;
+    color: #ffffff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 18px;
+}
+
+QPushButton:hover {
+    background-color: #2864c8;
+}
+
+QPushButton:disabled {
+    background-color: #d5deea;
+    color: #77869b;
+}
+
+QLineEdit,
+QComboBox,
+QSpinBox,
+QDoubleSpinBox {
+    background: #ffffff;
+    border: 1px solid #d5deea;
+    border-radius: 6px;
+    padding: 6px;
+    selection-background-color: #3478d4;
+}
+
+QTableView,
+QTreeView,
+QListView {
+    background: #ffffff;
+    alternate-background-color: #f6f8fb;
+    border: 1px solid #d5deea;
+    gridline-color: #e5ebf3;
+}
+
+QHeaderView::section {
+    background: #edf2f8;
+    border: 0;
+    padding: 6px;
+    font-weight: 600;
+}
+
+QProgressBar {
+    border: 1px solid #d5deea;
+    border-radius: 6px;
+    text-align: center;
+    background: #edf2f8;
+}
+
+QProgressBar::chunk {
+    background: #3478d4;
+    border-radius: 5px;
+}

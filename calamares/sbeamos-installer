@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+if ! grep -Eq '(^| )rd\.sbeamos\.live=1( |$)' /proc/cmdline; then
+  zenity --error --title="SbeamOS Installer" \
+    --text="The installer can only run from the SbeamOS Live session." 2>/dev/null || true
+  exit 1
+fi
+
+if [[ ! -s /run/sbeamos-live/rootfs.squashfs ]]; then
+  zenity --error --title="SbeamOS Installer" \
+    --text="The SbeamOS installation image is not available." 2>/dev/null || true
+  exit 1
+fi
+
+exec sudo -E /usr/bin/calamares

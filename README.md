@@ -5,14 +5,23 @@ The SbeamOS release identifier is maintained in the root `VERSION` file; the
 current release candidate is alpha-3.
 The current build targets amd64 PCs and uses GNOME, systemd, Dracut, SquashFS,
 OverlayFS and GRUB for its Live environment. Casper is not part of the Live
-boot design. A first GTK 3 graphical installer prototype is included and is
-installed into the Live image by the chroot build stage.
+boot design.
+
+The graphical system installer is Calamares. SbeamOS provides its own
+configuration and branding while using Calamares modules for partitioning,
+mounting, SquashFS deployment, user creation, initramfs generation and GRUB
+installation. The previous GTK installer source remains in `installer/` as a
+reference implementation, but is no longer installed in the Live image.
 
 ## Desktop appearance
 
 SbeamOS uses its own Aurora visual system: a crisp light surface palette, deep slate typography, a blue accent, custom GTK 3 and GTK 4/libadwaita styling, a matching GNOME Shell theme, and original SbeamOS folder and app icons. GNOME Tweaks and Extension Manager remain available for user customization. Blur my Shell and Kiwi Menu are optional desktop extensions that provide translucent surfaces and an alternate top-bar menu; they are not the source of the SbeamOS theme.
 
 The visual style is implemented with GNOME Shell extensions and GTK themes; it does not replace GNOME with KDE or use proprietary macOS system files. See [docs/THEMING.md](docs/THEMING.md) for components, pinned source revisions and license details.
+
+## SSH and login banner
+
+SbeamOS replaces the minimal/stock login message with a branded dynamic MOTD. It displays the release name, hostname, kernel, uptime, CPU, memory, root filesystem usage, IPv4 addresses and load average. The banner uses ANSI color when the terminal supports it and requires no additional runtime utility beyond the base system.
 
 ## Build stages
 
@@ -27,11 +36,30 @@ sudo ./build-iso.sh
 
 `download.sh` creates the Ubuntu RootFS with debootstrap. `chroot.sh` installs
 and configures the SbeamOS system, kernel, GNOME desktop, Google Chrome Stable,
-everyday desktop applications and dedicated Dracut Live initramfs.
+everyday desktop applications, Calamares and the dedicated Dracut Live initramfs.
 `build-iso.sh` creates a SquashFS root image and invokes GRUB to produce a
 hybrid BIOS/UEFI ISO.
 
-### Included desktop applications
+## Installer architecture
+
+- Calamares is launched from the GNOME Live session through the Live-session privilege wrapper.
+- The installer deploys the same `LiveOS/rootfs.squashfs` image that was booted.
+- Calamares' partition module provides automatic and manual partitioning.
+- The selected disk layout is mounted and populated by the `unpackfs` module.
+- The target initramfs is regenerated with Calamares' Dracut module.
+- GRUB is installed for the firmware mode used to boot the Live ISO.
+- Calamares and its launcher are removed from the installed target before
+  unmounting, so the installed desktop does not retain the Live installer.
+
+The old GTK installer is retained as source code only. It is not the active
+installation path.
+
+The Calamares integration is in its first stage and has not yet passed the
+full QEMU BIOS/UEFI installation matrix. Do not use it on disks containing
+data you need to keep. Encryption and dual-boot scenarios must be tested
+separately before being treated as supported.
+
+## Included desktop applications
 
 - **Web:** Google Chrome Stable (official Google DEB and APT repository).
 - **Office:** LibreOffice Writer, Calc and Impress.
@@ -58,19 +86,6 @@ sudo apt-get install debootstrap squashfs-tools grub-common grub-pc-bin \
 ```
 
 See [`scripts/iso/BUILD.md`](scripts/iso/BUILD.md) for details.
-
-## Current status
-
-This repository contains the build scripts, Live boot configuration and an
-early GTK 3 system installer. The installer currently supports fresh installs
-to a whole disk using GPT, an EFI System Partition and ext4 root. It does not
-support dual boot, manual partitioning, encryption, RAID, LVM or Btrfs.
-
-The installer and full RootFS/ISO flow have not yet been validated end-to-end
-on physical hardware or under both BIOS and UEFI QEMU firmware. Treat the
-installer as experimental and use disposable virtual disks for installation
-tests. A successful Python test run does not establish that disk installation
-or booting works.
 
 ## Wallpaper assets
 
