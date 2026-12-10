@@ -7,7 +7,7 @@ log() {
 
 
 # Configure the SbeamOS GNOME desktop defaults and extension set.
-# Enable Ubuntu Dock, DING, the SbeamOS shell theme, and ArcMenu; remove the legacy Kiwimenu extension.
+# Enable DING, the SbeamOS shell theme, and ArcMenu; remove the legacy Kiwimenu extension.
 install -d -m 0755 /etc/dconf/profile /etc/dconf/db/local.d
 
 cat > /etc/dconf/profile/user <<'EOF'
@@ -17,16 +17,7 @@ EOF
 
 cat > /etc/dconf/db/local.d/00-sbeamos-desktop <<'EOF'
 [org/gnome/shell]
-enabled-extensions=['ubuntu-dock@ubuntu.com', 'ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com']
-
-[org/gnome/shell/extensions/dash-to-dock]
-dock-position='BOTTOM'
-dock-fixed=true
-autohide=false
-intellihide=false
-extend-height=false
-icon-size-fixed=true
-dash-max-icon-size=48
+enabled-extensions=['ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com']
 
 [org/gnome/shell/extensions/ding]
 show-home=true
@@ -68,4 +59,4 @@ rm -rf /usr/share/themes/SbeamOS /usr/share/icons/SbeamOS \
 log "Compiling the system dconf database..."
 dconf update
 
-log "SbeamOS theme, Ubuntu Dock, DING and US keyboard configured."
+log "SbeamOS theme, DING and US keyboard configured."

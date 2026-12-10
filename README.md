@@ -15,7 +15,7 @@ reference implementation, but is no longer installed in the Live image.
 
 ## Desktop appearance
 
-SbeamOS uses its own Aurora visual system: a crisp light surface palette, deep slate typography, a blue accent, custom GTK 3 and GTK 4/libadwaita styling, a matching GNOME Shell theme, and original SbeamOS folder and app icons. GNOME Tweaks and Extension Manager remain available for user customization. Blur my Shell and Kiwi Menu are optional desktop extensions that provide translucent surfaces and an alternate top-bar menu; they are not the source of the SbeamOS theme.
+SbeamOS uses its own Aurora visual system: a crisp light surface palette, deep slate typography, a blue accent, custom GTK 3 and GTK 4/libadwaita styling, a matching GNOME Shell theme, and original SbeamOS folder and app icons. GNOME Tweaks and Extension Manager remain available for user customization. Dash to Panel provides a persistent, full-width bottom taskbar with running apps and the system tray; ArcMenu supplies the Start menu.
 
 The visual style is implemented with GNOME Shell extensions and GTK themes; it does not replace GNOME with KDE or use proprietary macOS system files. See [docs/THEMING.md](docs/THEMING.md) for components, pinned source revisions and license details.
 

@@ -69,7 +69,7 @@ SVG
 install -d -m 0755 /etc/dconf/db/local.d
 cat > /etc/dconf/db/local.d/01-sbeamos-arcmenu <<'DCONF'
 [org/gnome/shell]
-enabled-extensions=['ubuntu-dock@ubuntu.com', 'ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com']
+enabled-extensions=['ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com']
 
 [org/gnome/shell/extensions/arcmenu]
 menu-layout='11'
