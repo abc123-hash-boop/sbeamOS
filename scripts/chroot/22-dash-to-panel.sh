@@ -36,6 +36,8 @@ log 'Installing Dash to Panel system-wide...'
 rm -rf "$EXTENSION_DIR"
 install -d -m 0755 "$EXTENSION_DIR"
 cp -a "$tmp_dir/extension/." "$EXTENSION_DIR/"
+# Make ZIP-extracted metadata readable by the unprivileged GNOME session.
+chmod -R a+rX "$EXTENSION_DIR"
 install -m 0644 "$schema_file" "/usr/share/glib-2.0/schemas/${SCHEMA_ID}.gschema.xml"
 glib-compile-schemas /usr/share/glib-2.0/schemas
 

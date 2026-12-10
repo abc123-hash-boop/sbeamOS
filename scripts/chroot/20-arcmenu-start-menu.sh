@@ -44,6 +44,8 @@ log 'Installing ArcMenu system-wide...'
 rm -rf "$EXTENSION_DIR"
 install -d -m 0755 "$EXTENSION_DIR"
 cp -a "$tmp_dir/extension/." "$EXTENSION_DIR/"
+# Make ZIP-extracted metadata readable by the unprivileged GNOME session.
+chmod -R a+rX "$EXTENSION_DIR"
 
 # Install the settings schema into the system schema directory so dconf can
 # compile the factory defaults for the live user created from /etc/skel.
