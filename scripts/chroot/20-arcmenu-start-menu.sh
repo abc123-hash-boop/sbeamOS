@@ -17,6 +17,13 @@ command -v unzip >/dev/null 2>&1 || die 'unzip is required to install ArcMenu.'
 log 'Installing GNOME application menu definitions required by ArcMenu...'
 apt-get install -y --no-install-recommends gnome-menus
 
+install -d -m 0755 /etc/xdg/menus
+# Ubuntu names the menu gnome-applications.menu; ArcMenu looks up the
+# freedesktop-standard applications.menu name through GMenu.Tree.
+ln -sfn gnome-applications.menu /etc/xdg/menus/applications.menu
+[[ -r /etc/xdg/menus/applications.menu ]] \
+  || die 'ArcMenu application menu definition is missing.'
+
 
 shell_version="$(gnome-shell --version | sed -E 's/.* ([0-9]+)(\..*)?$/\1/')"
 [[ "$shell_version" =~ ^[0-9]+$ ]] || die "Could not determine GNOME Shell version: $shell_version"
