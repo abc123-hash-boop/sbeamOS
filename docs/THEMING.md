@@ -21,7 +21,7 @@ GTK 4/libadwaita applications use their supported color-scheme preference and pe
 
 ## Windows 11-style Start menu
 
-SbeamOS uses the official ArcMenu GNOME Shell extension with its **11** layout. The layout provides a top search field, a pinned application grid, a recommended/frequent applications area, an All Apps view, and account/power controls. SbeamOS changes the frequent-applications heading to **Recommended**, applies the Nova graphite/cyan palette, and uses a four-pane Start glyph. Dash to Panel replaces the Ubuntu Dock with a full-width bottom taskbar. The Start launcher stays at the left; running and pinned application icons are centered against the monitor; date and system indicators stay at the right.
+SbeamOS uses the official ArcMenu GNOME Shell extension with its **11** layout. The layout provides a top search field, a pinned application grid, a recommended/frequent applications area, an All Apps view, and account/power controls. SbeamOS changes the frequent-applications heading to **Recommended**, applies the Nova graphite/cyan palette, and uses a four-pane Start glyph. Dash to Panel replaces the Ubuntu Dock with a full-width bottom taskbar. The Start launcher and pinned/running application icons are centered together; date and system indicators stay at the right. date and system indicators stay at the right.
 
 - `scripts/chroot/20-arcmenu-start-menu.sh` selects the newest ArcMenu release supported by the target GNOME Shell version, installs it system-wide, and seeds its dconf defaults.
 - The legacy `kiwimenu@kemma` extension is removed; ArcMenu is the enabled application menu.
