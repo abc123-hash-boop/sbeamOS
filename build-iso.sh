@@ -63,7 +63,7 @@ fi
 log "Creating compressed SquashFS root filesystem..."
 # Keep mount-point directories but exclude their transient contents.
 mksquashfs "$ROOTFS" "$ISO_ROOT/LiveOS/rootfs.squashfs" \
-  -noappend -comp zstd -Xcompression-level 15 -b 1M -wildcards \
+  -noappend -comp zstd -Xcompression-level 18 -b 1M -wildcards \
   -xattrs-exclude '^system\.posix_acl_' \
   -e 'dev/*' 'proc/*' 'sys/*' 'run/*' 'tmp/*'
 
