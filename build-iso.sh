@@ -50,10 +50,20 @@ install -m 0644 "$ISO_CONFIG" "$ISO_ROOT/boot/grub/grub.cfg"
 install -m 0644 "$ROOTFS/boot/$kernel_image" "$ISO_ROOT/boot/vmlinuz"
 install -m 0644 "$ROOTFS/boot/sbeamos-live-initrd.img" "$ISO_ROOT/boot/sbeamos-live-initrd.img"
 
+log "Pruning transient APT indexes and downloaded package archives..."
+# Package indexes and .deb archives are not needed in the live image; users
+# can regenerate indexes with apt-get update when they install software.
+if [[ -d "$ROOTFS/var/cache/apt" ]]; then
+  find "$ROOTFS/var/cache/apt" -mindepth 1 -delete
+fi
+if [[ -d "$ROOTFS/var/lib/apt/lists" ]]; then
+  find "$ROOTFS/var/lib/apt/lists" -mindepth 1 -delete
+fi
+
 log "Creating compressed SquashFS root filesystem..."
 # Keep mount-point directories but exclude their transient contents.
 mksquashfs "$ROOTFS" "$ISO_ROOT/LiveOS/rootfs.squashfs" \
-  -noappend -comp zstd -Xcompression-level 22 -b 1M -wildcards \
+  -noappend -comp zstd -Xcompression-level 15 -b 1M -wildcards \
   -xattrs-exclude '^system\.posix_acl_' \
   -e 'dev/*' 'proc/*' 'sys/*' 'run/*' 'tmp/*'
 
