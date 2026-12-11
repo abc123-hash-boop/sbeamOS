@@ -54,14 +54,26 @@ log "Creating compressed SquashFS root filesystem..."
 # Keep mount-point directories but exclude their transient contents.
 mksquashfs "$ROOTFS" "$ISO_ROOT/LiveOS/rootfs.squashfs" \
   -noappend -comp zstd -Xcompression-level 22 -b 1M -wildcards \
+  -xattrs-exclude '^system\\.posix_acl_' \
   -e 'dev/*' 'proc/*' 'sys/*' 'run/*' 'tmp/*'
 
 [[ -s "$ISO_ROOT/LiveOS/rootfs.squashfs" ]] || die "SquashFS image was not created."
+
+# Constrained builders can opt to discard the extracted RootFS once its
+# SquashFS has been created, freeing space for the final ISO mastering step.
+if [[ "${SBEAMOS_CLEAN_ROOTFS_AFTER_SQUASHFS:-0}" == "1" ]]; then
+  log "Removing extracted RootFS after SquashFS creation to free build space..."
+  rm -rf -- "$ROOTFS"
+fi
 
 log "Generating hybrid BIOS/UEFI ISO (volume label: SBEAMOS)..."
 grub-mkrescue -o "$OUTPUT_ISO" -V SBEAMOS "$ISO_ROOT"
 
 [[ -s "$OUTPUT_ISO" ]] || die "GRUB did not create the ISO image."
+iso_size="$(stat -c '%s' "$OUTPUT_ISO")"
+if (( iso_size > 2147483648 )); then
+  die "ISO is ${iso_size} bytes and exceeds GitHub's 2 GiB release-asset limit."
+fi
 
 log "Validating ISO metadata..."
 if command -v xorriso >/dev/null 2>&1; then
