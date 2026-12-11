@@ -52,6 +52,12 @@ chmod -R a+rX "$EXTENSION_DIR"
 schema_file="$EXTENSION_DIR/schemas/${SCHEMA_ID}.gschema.xml"
 [[ -s "$schema_file" ]] || die "ArcMenu settings schema is missing: $schema_file"
 install -m 0644 "$schema_file" "/usr/share/glib-2.0/schemas/${SCHEMA_ID}.gschema.xml"
+# GNOME Shell loads extension settings from the extension-local schema cache.
+# Installing only the global copy leaves ArcMenu enabled in dconf but unable
+# to initialize at runtime (missing schemas/gschemas.compiled).
+glib-compile-schemas "$EXTENSION_DIR/schemas"
+[[ -s "$EXTENSION_DIR/schemas/gschemas.compiled" ]] \
+  || die 'ArcMenu local compiled schema cache was not generated.'
 
 # The stock Eleven layout already provides a search field, pinned app grid,
 # frequent-applications section, All Apps navigation, account and power row.
