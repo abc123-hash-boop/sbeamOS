@@ -107,6 +107,7 @@ menu-item-hover-fg-color='rgb(230,239,241)'
 menu-item-active-bg-color='rgb(8,127,140)'
 menu-item-active-fg-color='rgb(255,255,255)'
 menu-button-appearance='Icon'
+menu-button-left-click-action='ArcMenu'
 menu-button-icon='/usr/share/icons/sbeamos-start.svg'
 menu-button-icon-size=22
 menu-position-alignment=50
