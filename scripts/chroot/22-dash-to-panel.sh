@@ -41,23 +41,36 @@ chmod -R a+rX "$EXTENSION_DIR"
 install -m 0644 "$schema_file" "/usr/share/glib-2.0/schemas/${SCHEMA_ID}.gschema.xml"
 glib-compile-schemas /usr/share/glib-2.0/schemas
 
-# Replace the compact Ubuntu Dock with a full-width Windows-style taskbar.
+# Configure a Windows 11-inspired taskbar: ArcMenu remains at the far left,
+# application icons are centered, and date/system indicators stay on the right.
+# Dash to Panel stores per-monitor element placement as JSON in a string key.
 install -d -m 0755 /etc/dconf/db/local.d
 cat > /etc/dconf/db/local.d/02-sbeamos-taskbar <<'DCONF'
 [org/gnome/shell]
 enabled-extensions=['dash-to-panel@jderose9.github.com', 'ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com']
+favorite-apps=['google-chrome.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Ptyxis.desktop', 'org.gnome.Settings.desktop', 'org.gnome.Calculator.desktop']
 
 [org/gnome/shell/extensions/dash-to-panel]
 panel-position='BOTTOM'
-panel-size=44
+panel-size=48
+panel-sizes='{"0": 48}'
+panel-lengths='{"0": 100}'
 intellihide=false
 show-running-apps=true
 show-favorites=true
 show-window-previews=true
 show-tooltip=true
 multi-monitors=true
-appicon-margin=6
-appicon-padding=4
+appicon-margin=5
+appicon-padding=5
+tray-padding=7
+leftbox-padding=5
+global-border-radius=8
+trans-use-custom-bg=true
+trans-bg-color='#182329'
+trans-use-custom-opacity=true
+trans-panel-opacity=0.88
+panel-element-positions='{"0":[{"element":"showAppsButton","visible":false,"position":"stackedTL"},{"element":"activitiesButton","visible":false,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":true,"position":"centered"},{"element":"centerBox","visible":true,"position":"stackedBR"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"dateMenu","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":true,"position":"stackedBR"}]}'
 DCONF
 
 dconf update
