@@ -12,6 +12,12 @@ command -v curl >/dev/null 2>&1 || die 'curl is required to download ArcMenu.'
 command -v jq >/dev/null 2>&1 || die 'jq is required to select the compatible ArcMenu release.'
 command -v unzip >/dev/null 2>&1 || die 'unzip is required to install ArcMenu.'
 
+# ArcMenu's Eleven layout reads the freedesktop application tree. Minimal GNOME
+# installations may omit the menu definition, causing ArcMenu to fail at runtime.
+log 'Installing GNOME application menu definitions required by ArcMenu...'
+apt-get install -y --no-install-recommends gnome-menus
+
+
 shell_version="$(gnome-shell --version | sed -E 's/.* ([0-9]+)(\..*)?$/\1/')"
 [[ "$shell_version" =~ ^[0-9]+$ ]] || die "Could not determine GNOME Shell version: $shell_version"
 
