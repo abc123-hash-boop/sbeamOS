@@ -29,11 +29,11 @@ sources=[('xkb', 'us')]
 current=0
 
 [org/gnome/desktop/wm/preferences]
-button-layout='close,minimize,maximize:'
+button-layout=':minimize,maximize,close'
 
 [org/gnome/desktop/interface]
 gtk-theme='SbeamOS'
-icon-theme='SbeamOS-macOS-dark'
+icon-theme='SbeamOS-Win11-dark'
 color-scheme='prefer-dark'
 
 [org/gnome/shell/extensions/user-theme]

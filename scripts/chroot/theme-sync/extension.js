@@ -6,7 +6,7 @@ export default class SbeamOSThemeSync extends Extension {
         this._interface = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
         this._sync = () => {
             const dark = this._interface.get_string('color-scheme') !== 'prefer-light';
-            this._interface.set_string('icon-theme', dark ? 'SbeamOS-macOS-dark' : 'SbeamOS-macOS-light');
+            this._interface.set_string('icon-theme', dark ? 'SbeamOS-Win11-dark' : 'SbeamOS-Win11');
             try {
                 const shell = new Gio.Settings({schema_id: 'org.gnome.shell.extensions.user-theme'});
                 shell.set_string('name', dark ? 'SbeamOS' : 'SbeamOS-Light');

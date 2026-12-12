@@ -6,24 +6,21 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 THEME_DIR=/usr/share/themes/SbeamOS
 LIGHT_THEME_DIR=/usr/share/themes/SbeamOS-Light
 THEME_SYNC_DIR=/usr/share/gnome-shell/extensions/sbeamos-theme-sync@sbeamos.org
-ICON_THEME_NAME=SbeamOS-macOS
-ICON_THEME_COMMIT=73d8040da51a9ed74e47c7366e7e9ff437601a5c
+ICON_THEME_NAME=SbeamOS-Win11
+ICON_THEME_COMMIT=a5b460a407da143b32f19a503d7fcebb3edf2371
 
-log "Installing the macOS-inspired SbeamOS full icon theme..."
+log "Installing the Windows 11-inspired SbeamOS full icon theme..."
 ICON_TMP="$(mktemp -d)"
 trap 'rm -rf -- "$ICON_TMP"' EXIT
-curl --fail --location --silent --show-error --retry 3 \
-  "https://codeload.github.com/vinceliuice/WhiteSur-icon-theme/tar.gz/${ICON_THEME_COMMIT}" \
-  | tar -xz -C "$ICON_TMP" --strip-components=1
-bash "$ICON_TMP/install.sh" --name "$ICON_THEME_NAME" --alternative
-install -d -m 0755 /usr/share/doc/sbeamos/WhiteSur-icon-theme
-install -m 0644 "$ICON_TMP/COPYING" /usr/share/doc/sbeamos/WhiteSur-icon-theme/COPYING
-if [[ -f "$ICON_TMP/AUTHORS" ]]; then install -m 0644 "$ICON_TMP/AUTHORS" /usr/share/doc/sbeamos/WhiteSur-icon-theme/AUTHORS; fi
-for variant in "$ICON_THEME_NAME" "$ICON_THEME_NAME-light" "$ICON_THEME_NAME-dark"; do
+curl --fail --location --silent --show-error --retry 3 "https://codeload.github.com/yeyushengfan258/Win11-icon-theme/tar.gz/${ICON_THEME_COMMIT}" | tar -xz -C "$ICON_TMP" --strip-components=1
+bash "$ICON_TMP/install.sh" --dest /usr/share/icons --name "$ICON_THEME_NAME" --theme default
+install -d -m 0755 /usr/share/doc/sbeamos/Win11-icon-theme
+install -m 0644 "$ICON_TMP/COPYING" /usr/share/doc/sbeamos/Win11-icon-theme/COPYING
+if [[ -f "$ICON_TMP/AUTHORS" ]]; then install -m 0644 "$ICON_TMP/AUTHORS" /usr/share/doc/sbeamos/Win11-icon-theme/AUTHORS; fi
+for variant in "$ICON_THEME_NAME" "$ICON_THEME_NAME-dark"; do
   icon_dir="/usr/share/icons/$variant"
   [[ -s "$icon_dir/index.theme" ]] || { log "ERROR: icon theme variant missing: $icon_dir"; exit 1; }
-  # Keep a complete GNOME fallback for any app or symbolic icon not supplied upstream.
-  sed -i 's/^Inherits=.*/Inherits=Adwaita,hicolor/' "$icon_dir/index.theme"
+  sed -i "s/^Name=.*/Name=${variant}/; s/^Inherits=.*/Inherits=Adwaita,hicolor/" "$icon_dir/index.theme"
   gtk-update-icon-cache --force "$icon_dir"
 done
 rm -rf -- "$ICON_TMP"
@@ -42,9 +39,9 @@ Encoding=UTF-8
 [X-GNOME-Metatheme]
 GtkTheme=SbeamOS
 MetacityTheme=SbeamOS
-IconTheme=SbeamOS-macOS-dark
+IconTheme=SbeamOS-Win11-dark
 CursorTheme=Adwaita
-ButtonLayout=close,minimize,maximize:
+ButtonLayout=:minimize,maximize,close
 THEME
 
 cat > "$THEME_DIR/gtk-3.0/gtk.css" <<'GTK3'
@@ -146,7 +143,7 @@ cat > /etc/gtk-3.0/settings.ini <<'GTK3SETTINGS'
 [Settings]
 gtk-theme-name=SbeamOS
 # The GNOME session controls dark preference through color-scheme.
-gtk-icon-theme-name=SbeamOS-macOS-dark
+gtk-icon-theme-name=SbeamOS-Win11-dark
 GTK3SETTINGS
 
 # Provide a matching light GNOME Shell theme. The theme-sync extension selects
@@ -172,91 +169,69 @@ chmod -R a+rX "$LIGHT_THEME_DIR" "$THEME_SYNC_DIR"
 
 log "SbeamOS Nova GTK3 light/dark variants, GNOME Shell themes and automatic theme sync installed."
 
-# macOS-style traffic-light window controls. GTK keeps the native actions;
-# only their appearance changes.
+# Windows 11-style titlebar controls. Keep GTK's native window actions;
+# use compact neutral buttons with familiar minimize, maximize and close glyphs.
 cat >> "$THEME_DIR/gtk-3.0/gtk.css" <<'GTK3CONTROLS'
-/* macOS traffic-light window controls */
 .titlebar button.titlebutton,
 headerbar button.titlebutton {
-  min-width: 12px;
-  min-height: 12px;
+  min-width: 44px;
+  min-height: 32px;
   padding: 0;
-  margin: 0 4px;
-  border: 1px solid rgba(0,0,0,0.14);
-  border-radius: 9999px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #263941;
   box-shadow: none;
 }
 .titlebar button.titlebutton image,
-headerbar button.titlebutton image { opacity: 0; }
-.titlebar button.titlebutton:hover image,
-headerbar button.titlebutton:hover image { opacity: 1; }
-.titlebar button.titlebutton.close,
-headerbar button.titlebutton.close { background: #ff5f57; }
-.titlebar button.titlebutton.minimize,
-headerbar button.titlebutton.minimize { background: #febc2e; }
-.titlebar button.titlebutton.maximize,
-headerbar button.titlebutton.maximize { background: #28c840; }
+headerbar button.titlebutton image { opacity: 1; }
+.titlebar button.titlebutton:hover,
+headerbar button.titlebutton:hover { background: #e5e9eb; }
 .titlebar button.titlebutton.close:hover,
-headerbar button.titlebutton.close:hover { background: #ff817a; }
-.titlebar button.titlebutton.minimize:hover,
-headerbar button.titlebutton.minimize:hover { background: #ffd05c; }
-.titlebar button.titlebutton.maximize:hover,
-headerbar button.titlebutton.maximize:hover { background: #55d66a; }
+headerbar button.titlebutton.close:hover { background: #c42b1c; color: #ffffff; }
 .titlebar button.titlebutton:backdrop,
-headerbar button.titlebutton:backdrop { opacity: 0.62; }
+headerbar button.titlebutton:backdrop { background: transparent; }
 GTK3CONTROLS
 cat >> "$THEME_DIR/gtk-3.0/gtk-dark.css" <<'GTK3DARKCONTROLS'
-/* macOS traffic-light window controls */
 .titlebar button.titlebutton,
 headerbar button.titlebutton {
-  min-width: 12px;
-  min-height: 12px;
+  min-width: 44px;
+  min-height: 32px;
   padding: 0;
-  margin: 0 4px;
-  border: 1px solid rgba(0,0,0,0.20);
-  border-radius: 9999px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #e3edef;
   box-shadow: none;
 }
 .titlebar button.titlebutton image,
-headerbar button.titlebutton image { opacity: 0; }
-.titlebar button.titlebutton:hover image,
-headerbar button.titlebutton:hover image { opacity: 1; }
-.titlebar button.titlebutton.close,
-headerbar button.titlebutton.close { background: #ff5f57; }
-.titlebar button.titlebutton.minimize,
-headerbar button.titlebutton.minimize { background: #febc2e; }
-.titlebar button.titlebutton.maximize,
-headerbar button.titlebutton.maximize { background: #28c840; }
+headerbar button.titlebutton image { opacity: 1; }
+.titlebar button.titlebutton:hover,
+headerbar button.titlebutton:hover { background: #3a464c; }
 .titlebar button.titlebutton.close:hover,
-headerbar button.titlebutton.close:hover { background: #ff817a; }
-.titlebar button.titlebutton.minimize:hover,
-headerbar button.titlebutton.minimize:hover { background: #ffd05c; }
-.titlebar button.titlebutton.maximize:hover,
-headerbar button.titlebutton.maximize:hover { background: #55d66a; }
+headerbar button.titlebutton.close:hover { background: #c42b1c; color: #ffffff; }
 .titlebar button.titlebutton:backdrop,
-headerbar button.titlebutton:backdrop { opacity: 0.62; }
+headerbar button.titlebutton:backdrop { background: transparent; }
 GTK3DARKCONTROLS
 
-# GTK 4/libadwaita reads the per-user stylesheet from the live user's home.
+# GTK 4/libadwaita titlebar controls use the same Windows 11 treatment.
 install -d -m 0755 /etc/skel/.config/gtk-4.0
 cat > /etc/skel/.config/gtk-4.0/gtk.css <<'GTK4CONTROLS'
-/* SbeamOS macOS traffic-light window controls for GTK 4/libadwaita. */
 windowcontrols button {
-  min-width: 12px;
-  min-height: 12px;
+  min-width: 44px;
+  min-height: 32px;
   padding: 0;
-  margin: 0 4px;
-  border: 1px solid alpha(black, 0.16);
-  border-radius: 9999px;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
   box-shadow: none;
 }
-windowcontrols button image { opacity: 0; }
-windowcontrols button:hover image { opacity: 1; }
-windowcontrols button.close { background: #ff5f57; }
-windowcontrols button.minimize { background: #febc2e; }
-windowcontrols button.maximize { background: #28c840; }
-windowcontrols button.close:hover { background: #ff817a; }
-windowcontrols button.minimize:hover { background: #ffd05c; }
-windowcontrols button.maximize:hover { background: #55d66a; }
+windowcontrols button image { opacity: 1; }
+windowcontrols button:hover { background: alpha(currentColor, 0.10); }
+windowcontrols button.close:hover { background: #c42b1c; color: #ffffff; }
 GTK4CONTROLS
 chmod 0644 /etc/skel/.config/gtk-4.0/gtk.css
