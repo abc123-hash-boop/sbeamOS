@@ -127,7 +127,7 @@ menu-position-alignment=50
 # Anchor the Eleven Start menu to the monitor's bottom-center, not to the
 # ArcMenu button's position on the taskbar. This keeps it centered on screen.
 force-menu-location='BottomCentered'
-position-in-panel='Center'
+position-in-panel='Left'
 eleven-show-frequent-apps=true
 show-user-avatar=true
 searchbar-default-top-location='Top'
