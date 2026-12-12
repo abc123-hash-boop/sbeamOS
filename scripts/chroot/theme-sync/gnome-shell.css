@@ -1,0 +1,14 @@
+/* SbeamOS Nova Light — GNOME Shell */
+stage { font-family: Cantarell, sans-serif; color: #17252d; }
+#panel { background-color: rgba(248,250,251,0.96); color: #17252d; border-bottom: 1px solid rgba(23,37,45,0.12); font-weight: 600; }
+#panel .panel-button { color: #263941; border-radius: 7px; margin: 3px 2px; padding: 0 9px; }
+#panel .panel-button:hover, #panel .panel-button:active, #panel .panel-button:checked { color: #075c65; background-color: rgba(8,127,140,0.12); }
+.popup-menu-content { padding: 7px; border: 1px solid rgba(23,37,45,0.13); border-radius: 12px; background-color: #ffffff; color: #17252d; box-shadow: 0 12px 32px rgba(14,32,38,0.12); }
+.popup-menu-item { color: #17252d; border-radius: 7px; padding: 8px 12px; }
+.popup-menu-item:hover, .popup-menu-item:focus { color: #075c65; background-color: rgba(8,127,140,0.10); }
+.popup-separator-menu-item .popup-separator { background-color: rgba(23,37,45,0.12); }
+.calendar, .datemenu-calendar-column { color: #17252d; }
+.calendar .calendar-day { border-radius: 7px; }
+.calendar .calendar-day:selected { color: #ffffff; background-color: #087f8c; }
+#dash { padding: 7px 10px; background-color: rgba(234,240,242,0.96); border: 1px solid rgba(23,37,45,0.12); border-radius: 15px; }
+.search-entry { color: #17252d; background-color: #ffffff; border: 1px solid rgba(8,127,140,0.32); border-radius: 10px; }

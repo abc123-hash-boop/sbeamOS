@@ -17,7 +17,7 @@ EOF
 
 cat > /etc/dconf/db/local.d/00-sbeamos-desktop <<'EOF'
 [org/gnome/shell]
-enabled-extensions=['ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com']
+enabled-extensions=['ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com', 'sbeamos-theme-sync@sbeamos.org']
 
 [org/gnome/shell/extensions/ding]
 show-home=true

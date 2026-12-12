@@ -78,11 +78,24 @@ glib-compile-schemas "$EXTENSION_DIR/schemas"
 sed -i "s/createLabelRow(_('Frequent'))/createLabelRow(_('Recommended'))/" \
   "$EXTENSION_DIR/menulayouts/eleven.js"
 
-# A clean four-pane Start glyph instead of the previous menu extension's icon.
+# A refined SbeamOS Start glyph: balanced four-pane geometry, soft corners,
+# a restrained cyan-to-blue finish, and a subtle highlight that stays crisp at 24px.
 install -d -m 0755 /usr/share/icons
 cat > /usr/share/icons/sbeamos-start.svg <<'SVG'
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <path fill="#55c7d0" d="M2 3.2 10.8 2v8.8H2V3.2Zm10.2-1.4L22 0v10.8H12.2V1.8ZM2 12.2h8.8V21L2 19.8v-7.6Zm10.2 0H22V24l-9.8-1.8v-10Z"/>
+  <defs>
+    <linearGradient id="sbeam" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8BE9F0"/>
+      <stop offset="0.52" stop-color="#55C7D0"/>
+      <stop offset="1" stop-color="#398FE8"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#sbeam)" stroke="#E8FCFF" stroke-opacity=".22" stroke-width=".35">
+    <rect x="2.1" y="2.1" width="8.75" height="8.75" rx="1.45"/>
+    <rect x="13.15" y="2.1" width="8.75" height="8.75" rx="1.45"/>
+    <rect x="2.1" y="13.15" width="8.75" height="8.75" rx="1.45"/>
+    <rect x="13.15" y="13.15" width="8.75" height="8.75" rx="1.45"/>
+  </g>
 </svg>
 SVG
 
@@ -90,7 +103,7 @@ SVG
 install -d -m 0755 /etc/dconf/db/local.d
 cat > /etc/dconf/db/local.d/01-sbeamos-arcmenu <<'DCONF'
 [org/gnome/shell]
-enabled-extensions=['ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com']
+enabled-extensions=['ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com', 'sbeamos-theme-sync@sbeamos.org']
 
 [org/gnome/shell/extensions/arcmenu]
 menu-layout='11'
@@ -109,8 +122,12 @@ menu-item-active-fg-color='rgb(255,255,255)'
 menu-button-appearance='Icon'
 menu-button-left-click-action='ArcMenu'
 menu-button-icon='/usr/share/icons/sbeamos-start.svg'
-menu-button-icon-size=22
+menu-button-icon-size=24
 menu-position-alignment=50
+# Anchor the Eleven Start menu to the monitor's bottom-center, not to the
+# ArcMenu button's position on the taskbar. This keeps it centered on screen.
+force-menu-location='BottomCentered'
+position-in-panel='Center'
 eleven-show-frequent-apps=true
 show-user-avatar=true
 searchbar-default-top-location='Top'

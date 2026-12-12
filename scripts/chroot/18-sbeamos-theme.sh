@@ -2,11 +2,13 @@
 set -Eeuo pipefail
 
 log() { printf '[INFO] %s\n' "$*"; }
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 THEME_DIR=/usr/share/themes/SbeamOS
-GTK4_DIR=/etc/skel/.config/gtk-4.0
+LIGHT_THEME_DIR=/usr/share/themes/SbeamOS-Light
+THEME_SYNC_DIR=/usr/share/gnome-shell/extensions/sbeamos-theme-sync@sbeamos.org
 
 log "Installing the original SbeamOS Nova GNOME theme..."
-install -d -m 0755 "$THEME_DIR/gtk-3.0" "$THEME_DIR/gnome-shell" "$GTK4_DIR"
+install -d -m 0755 "$THEME_DIR/gtk-3.0" "$THEME_DIR/gnome-shell"
 
 cat > "$THEME_DIR/index.theme" <<'THEME'
 [Desktop Entry]
@@ -117,65 +119,33 @@ stage { font-family: Cantarell, sans-serif; color: #e6eff1; }
 .search-entry { color: #e6eff1; background-color: #223139; border: 1px solid rgba(85,199,208,0.35); border-radius: 10px; }
 SHELL
 
-cat > "$GTK4_DIR/gtk.css" <<'GTK4'
-/* SbeamOS Nova — GTK 4 / libadwaita user stylesheet overrides.
- * Libadwaita applications retain their native widget behavior and accessibility.
- */
-:root {
-  --accent-bg-color: #087f8c;
-  --accent-fg-color: #ffffff;
-  --accent-color: #55c7d0;
-  --window-bg-color: #182329;
-  --window-fg-color: #e6eff1;
-  --view-bg-color: #111a1f;
-  --view-fg-color: #e6eff1;
-  --headerbar-bg-color: #202e35;
-  --headerbar-fg-color: #edf5f6;
-  --card-bg-color: #223139;
-  --popover-bg-color: #223139;
-  --popover-fg-color: #edf5f6;
-  --sidebar-bg-color: #1c2a31;
-  --sidebar-fg-color: #c5d6da;
-  --borders: rgba(220,240,243,0.12);
-}
-
-window, .background { background-color: #182329; color: #e6eff1; }
-headerbar { background-color: #202e35; box-shadow: 0 1px 0 rgba(220,240,243,0.10); }
-button.suggested-action, button.pill:checked { background-color: #087f8c; color: #ffffff; }
-.navigation-sidebar row:selected { background-color: #174c53; color: #b9f4f3; }
-card, .card { border: 1px solid rgba(220,240,243,0.10); border-radius: 12px; box-shadow: 0 2px 9px rgba(0,0,0,0.15); }
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --accent-bg-color: #087f8c;
-    --accent-fg-color: #ffffff;
-    --accent-color: #087f8c;
-    --window-bg-color: #f3f6f8;
-    --window-fg-color: #17252d;
-    --view-bg-color: #ffffff;
-    --view-fg-color: #17252d;
-    --headerbar-bg-color: #f8fafb;
-    --headerbar-fg-color: #17252d;
-    --card-bg-color: #ffffff;
-    --popover-bg-color: #ffffff;
-    --popover-fg-color: #17252d;
-    --sidebar-bg-color: #eaf0f2;
-    --sidebar-fg-color: #344950;
-    --borders: rgba(23,37,45,0.13);
-  }
-  window, .background { background-color: #f3f6f8; color: #17252d; }
-  headerbar { background-color: #f8fafb; box-shadow: 0 1px 0 rgba(23,37,45,0.10); }
-  button.suggested-action, button.pill:checked { background-color: #087f8c; color: #ffffff; }
-  .navigation-sidebar row:selected { background-color: #d8eeee; color: #075c65; }
-  card, .card { border: 1px solid rgba(23,37,45,0.10); box-shadow: 0 2px 9px rgba(14,32,38,0.06); }
-}
-GTK4
 
 cat > /etc/gtk-3.0/settings.ini <<'GTK3SETTINGS'
 [Settings]
 gtk-theme-name=SbeamOS
-gtk-application-prefer-dark-theme=true
+# The GNOME session controls dark preference through color-scheme.
 gtk-icon-theme-name=Adwaita
 GTK3SETTINGS
 
-log "SbeamOS Nova GTK3, GTK4/libadwaita and GNOME Shell styles installed."
+# Provide a matching light GNOME Shell theme. The theme-sync extension selects
+# it whenever GNOME's built-in Appearance setting changes to Light.
+install -d -m 0755 "$LIGHT_THEME_DIR/gnome-shell" "$THEME_SYNC_DIR"
+sed 's/^Name=SbeamOS$/Name=SbeamOS-Light/; s/graphite and arctic-cyan/light arctic-cyan/' \
+  "$THEME_DIR/index.theme" > "$LIGHT_THEME_DIR/index.theme"
+install -m 0644 "$SCRIPT_DIR/theme-sync/gnome-shell.css" \
+  "$LIGHT_THEME_DIR/gnome-shell/gnome-shell.css"
+install -m 0644 "$SCRIPT_DIR/theme-sync/extension.js" "$THEME_SYNC_DIR/extension.js"
+shell_version="$(gnome-shell --version | awk '{print $NF}' | cut -d. -f1)"
+[[ "$shell_version" =~ ^[0-9]+$ ]] || { printf '[ERROR] Cannot determine GNOME Shell version: %s\n' "$shell_version" >&2; exit 1; }
+cat > "$THEME_SYNC_DIR/metadata.json" <<METADATA
+{
+  "uuid": "sbeamos-theme-sync@sbeamos.org",
+  "name": "SbeamOS Theme Sync",
+  "description": "Synchronizes SbeamOS light and dark desktop themes.",
+  "shell-version": ["$shell_version"],
+  "version": 1
+}
+METADATA
+chmod -R a+rX "$LIGHT_THEME_DIR" "$THEME_SYNC_DIR"
+
+log "SbeamOS Nova GTK3 light/dark variants, GNOME Shell themes and automatic theme sync installed."
