@@ -7,7 +7,7 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 # Ubuntu 26.04 (Resolute Raccoon) Minimal RootFS bootstrap settings.
 ARCH="amd64"
 SUITE="resolute"
-MIRROR="http://archive.ubuntu.com/ubuntu/"
+MIRROR="https://archive.ubuntu.com/ubuntu/"
 ROOTFS="./rootfs"
 
 echo 'Step 1: Download rootfs'

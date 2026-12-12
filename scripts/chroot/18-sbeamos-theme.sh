@@ -6,6 +6,28 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 THEME_DIR=/usr/share/themes/SbeamOS
 LIGHT_THEME_DIR=/usr/share/themes/SbeamOS-Light
 THEME_SYNC_DIR=/usr/share/gnome-shell/extensions/sbeamos-theme-sync@sbeamos.org
+ICON_THEME_NAME=SbeamOS-macOS
+ICON_THEME_COMMIT=73d8040da51a9ed74e47c7366e7e9ff437601a5c
+
+log "Installing the macOS-inspired SbeamOS full icon theme..."
+ICON_TMP="$(mktemp -d)"
+trap 'rm -rf -- "$ICON_TMP"' EXIT
+curl --fail --location --silent --show-error --retry 3 \
+  "https://codeload.github.com/vinceliuice/WhiteSur-icon-theme/tar.gz/${ICON_THEME_COMMIT}" \
+  | tar -xz -C "$ICON_TMP" --strip-components=1
+bash "$ICON_TMP/install.sh" --name "$ICON_THEME_NAME" --alternative
+install -d -m 0755 /usr/share/doc/sbeamos/WhiteSur-icon-theme
+install -m 0644 "$ICON_TMP/COPYING" /usr/share/doc/sbeamos/WhiteSur-icon-theme/COPYING
+if [[ -f "$ICON_TMP/AUTHORS" ]]; then install -m 0644 "$ICON_TMP/AUTHORS" /usr/share/doc/sbeamos/WhiteSur-icon-theme/AUTHORS; fi
+for variant in "$ICON_THEME_NAME" "$ICON_THEME_NAME-light" "$ICON_THEME_NAME-dark"; do
+  icon_dir="/usr/share/icons/$variant"
+  [[ -s "$icon_dir/index.theme" ]] || { log "ERROR: icon theme variant missing: $icon_dir"; exit 1; }
+  # Keep a complete GNOME fallback for any app or symbolic icon not supplied upstream.
+  sed -i 's/^Inherits=.*/Inherits=Adwaita,hicolor/' "$icon_dir/index.theme"
+  gtk-update-icon-cache --force "$icon_dir"
+done
+rm -rf -- "$ICON_TMP"
+trap - EXIT
 
 log "Installing the original SbeamOS Nova GNOME theme..."
 install -d -m 0755 "$THEME_DIR/gtk-3.0" "$THEME_DIR/gnome-shell"
@@ -20,7 +42,7 @@ Encoding=UTF-8
 [X-GNOME-Metatheme]
 GtkTheme=SbeamOS
 MetacityTheme=SbeamOS
-IconTheme=Adwaita
+IconTheme=SbeamOS-macOS-dark
 CursorTheme=Adwaita
 ButtonLayout=close,minimize,maximize:
 THEME
@@ -124,7 +146,7 @@ cat > /etc/gtk-3.0/settings.ini <<'GTK3SETTINGS'
 [Settings]
 gtk-theme-name=SbeamOS
 # The GNOME session controls dark preference through color-scheme.
-gtk-icon-theme-name=Adwaita
+gtk-icon-theme-name=SbeamOS-macOS-dark
 GTK3SETTINGS
 
 # Provide a matching light GNOME Shell theme. The theme-sync extension selects
@@ -149,3 +171,92 @@ METADATA
 chmod -R a+rX "$LIGHT_THEME_DIR" "$THEME_SYNC_DIR"
 
 log "SbeamOS Nova GTK3 light/dark variants, GNOME Shell themes and automatic theme sync installed."
+
+# macOS-style traffic-light window controls. GTK keeps the native actions;
+# only their appearance changes.
+cat >> "$THEME_DIR/gtk-3.0/gtk.css" <<'GTK3CONTROLS'
+/* macOS traffic-light window controls */
+.titlebar button.titlebutton,
+headerbar button.titlebutton {
+  min-width: 12px;
+  min-height: 12px;
+  padding: 0;
+  margin: 0 4px;
+  border: 1px solid rgba(0,0,0,0.14);
+  border-radius: 9999px;
+  box-shadow: none;
+}
+.titlebar button.titlebutton image,
+headerbar button.titlebutton image { opacity: 0; }
+.titlebar button.titlebutton:hover image,
+headerbar button.titlebutton:hover image { opacity: 1; }
+.titlebar button.titlebutton.close,
+headerbar button.titlebutton.close { background: #ff5f57; }
+.titlebar button.titlebutton.minimize,
+headerbar button.titlebutton.minimize { background: #febc2e; }
+.titlebar button.titlebutton.maximize,
+headerbar button.titlebutton.maximize { background: #28c840; }
+.titlebar button.titlebutton.close:hover,
+headerbar button.titlebutton.close:hover { background: #ff817a; }
+.titlebar button.titlebutton.minimize:hover,
+headerbar button.titlebutton.minimize:hover { background: #ffd05c; }
+.titlebar button.titlebutton.maximize:hover,
+headerbar button.titlebutton.maximize:hover { background: #55d66a; }
+.titlebar button.titlebutton:backdrop,
+headerbar button.titlebutton:backdrop { opacity: 0.62; }
+GTK3CONTROLS
+cat >> "$THEME_DIR/gtk-3.0/gtk-dark.css" <<'GTK3DARKCONTROLS'
+/* macOS traffic-light window controls */
+.titlebar button.titlebutton,
+headerbar button.titlebutton {
+  min-width: 12px;
+  min-height: 12px;
+  padding: 0;
+  margin: 0 4px;
+  border: 1px solid rgba(0,0,0,0.20);
+  border-radius: 9999px;
+  box-shadow: none;
+}
+.titlebar button.titlebutton image,
+headerbar button.titlebutton image { opacity: 0; }
+.titlebar button.titlebutton:hover image,
+headerbar button.titlebutton:hover image { opacity: 1; }
+.titlebar button.titlebutton.close,
+headerbar button.titlebutton.close { background: #ff5f57; }
+.titlebar button.titlebutton.minimize,
+headerbar button.titlebutton.minimize { background: #febc2e; }
+.titlebar button.titlebutton.maximize,
+headerbar button.titlebutton.maximize { background: #28c840; }
+.titlebar button.titlebutton.close:hover,
+headerbar button.titlebutton.close:hover { background: #ff817a; }
+.titlebar button.titlebutton.minimize:hover,
+headerbar button.titlebutton.minimize:hover { background: #ffd05c; }
+.titlebar button.titlebutton.maximize:hover,
+headerbar button.titlebutton.maximize:hover { background: #55d66a; }
+.titlebar button.titlebutton:backdrop,
+headerbar button.titlebutton:backdrop { opacity: 0.62; }
+GTK3DARKCONTROLS
+
+# GTK 4/libadwaita reads the per-user stylesheet from the live user's home.
+install -d -m 0755 /etc/skel/.config/gtk-4.0
+cat > /etc/skel/.config/gtk-4.0/gtk.css <<'GTK4CONTROLS'
+/* SbeamOS macOS traffic-light window controls for GTK 4/libadwaita. */
+windowcontrols button {
+  min-width: 12px;
+  min-height: 12px;
+  padding: 0;
+  margin: 0 4px;
+  border: 1px solid alpha(black, 0.16);
+  border-radius: 9999px;
+  box-shadow: none;
+}
+windowcontrols button image { opacity: 0; }
+windowcontrols button:hover image { opacity: 1; }
+windowcontrols button.close { background: #ff5f57; }
+windowcontrols button.minimize { background: #febc2e; }
+windowcontrols button.maximize { background: #28c840; }
+windowcontrols button.close:hover { background: #ff817a; }
+windowcontrols button.minimize:hover { background: #ffd05c; }
+windowcontrols button.maximize:hover { background: #55d66a; }
+GTK4CONTROLS
+chmod 0644 /etc/skel/.config/gtk-4.0/gtk.css

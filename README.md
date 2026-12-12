@@ -15,7 +15,7 @@ reference implementation, but is no longer installed in the Live image.
 
 ## Desktop appearance
 
-SbeamOS uses its own Aurora visual system: a crisp light surface palette, deep slate typography, a blue accent, custom GTK 3 and GTK 4/libadwaita styling, a matching GNOME Shell theme, and original SbeamOS folder and app icons. GNOME Tweaks and Extension Manager remain available for user customization. Dash to Panel replaces Ubuntu Dock with a persistent, full-width bottom taskbar: ArcMenu Start and pinned/running app icons centered together, with date and system indicators at right.
+SbeamOS uses its own Aurora visual system: a crisp light surface palette, deep slate typography, a blue accent, custom GTK 3 and GTK 4/libadwaita styling, a matching GNOME Shell theme, and a complete macOS-inspired WhiteSur icon theme with light/dark variants and red-yellow-green window controls. GNOME Tweaks and Extension Manager remain available for user customization. Dash to Panel replaces Ubuntu Dock with a persistent, full-width bottom taskbar: ArcMenu Start and pinned/running app icons centered together, with date and system indicators at right.
 
 The visual style is implemented with GNOME Shell extensions and GTK themes; it does not replace GNOME with KDE or use proprietary macOS system files. See [docs/THEMING.md](docs/THEMING.md) for components, pinned source revisions and license details.
 

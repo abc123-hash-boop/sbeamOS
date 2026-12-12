@@ -54,7 +54,8 @@ apt-get install --yes --no-install-recommends \
   fonts-noto-core \
   fonts-noto-cjk \
   fonts-noto-color-emoji \
-  adwaita-icon-theme
+  adwaita-icon-theme \
+  libgtk-3-bin
 
 log "Enabling the graphical desktop and GNOME Display Manager..."
 systemctl set-default graphical.target

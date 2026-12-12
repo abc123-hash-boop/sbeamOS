@@ -33,7 +33,7 @@ button-layout='close,minimize,maximize:'
 
 [org/gnome/desktop/interface]
 gtk-theme='SbeamOS'
-icon-theme='Adwaita'
+icon-theme='SbeamOS-macOS-dark'
 color-scheme='prefer-dark'
 
 [org/gnome/shell/extensions/user-theme]
