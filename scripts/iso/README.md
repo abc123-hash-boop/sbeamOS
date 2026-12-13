@@ -24,8 +24,10 @@ The GRUB entries boot the SquashFS root using Dracut's `dmsquash-live` support:
 - `rd.live.squashimg=rootfs.squashfs` selects the SquashFS filename.
 - `rd.sbeamos.live=1` enables the SbeamOS-specific pre-pivot media handoff.
 
-The SbeamOS pre-pivot hook exposes the mounted medium at `/cdrom` and the root
-image at `/run/sbeamos-live/rootfs.squashfs` for future installer integration.
+The SbeamOS pre-pivot hook exposes the mounted medium at `/cdrom`. Calamares
+reads the installation image directly from `/cdrom/LiveOS/rootfs.squashfs`;
+the compatibility bind mount at `/run/sbeamos-live/rootfs.squashfs` remains
+available for tools that still use the legacy installer source path.
 
 The ISO builder must keep the ISO volume label exactly `SBEAMOS` and copy this
 configuration to `/boot/grub/grub.cfg`. UEFI/BIOS bootloader installation and

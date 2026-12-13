@@ -12,8 +12,9 @@ from pathlib import Path
 from .disks import validate_target
 
 LIVE_IMAGE_CANDIDATES = (
-    Path("/run/sbeamos-live/rootfs.squashfs"),
+    # The mounted ISO path is the canonical source used by Calamares.
     Path("/cdrom/LiveOS/rootfs.squashfs"),
+    Path("/run/sbeamos-live/rootfs.squashfs"),
     Path("/run/initramfs/live/LiveOS/rootfs.squashfs"),
 )
 LOCK_FILE = "/run/lock/sbeamos-installer.lock"
