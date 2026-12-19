@@ -19,3 +19,5 @@
 # Python build/runtime artifacts
 __pycache__/
 *.py[cod]
+
+/apps/**/target/

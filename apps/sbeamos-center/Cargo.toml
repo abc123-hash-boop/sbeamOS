@@ -1,0 +1,10 @@
+[package]
+name = "sbeamos-center"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "SbeamOS native system control center"
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.10" }
+libc = "0.2"

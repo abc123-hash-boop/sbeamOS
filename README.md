@@ -1,8 +1,8 @@
 # SbeamOS
 
-SbeamOS alpha-3 is an Ubuntu 26.04 (Resolute)-based Linux desktop distribution project.
+SbeamOS alpha-8 is an Ubuntu 26.04 (Resolute)-based Linux desktop distribution project.
 The SbeamOS release identifier is maintained in the root `VERSION` file; the
-current release candidate is alpha-3.
+current release candidate is alpha-8.
 The current build targets amd64 PCs and uses GNOME, systemd, Dracut, SquashFS,
 OverlayFS and GRUB for its Live environment. Casper is not part of the Live
 boot design.
@@ -18,6 +18,12 @@ reference implementation, but is no longer installed in the Live image.
 SbeamOS uses its own Aurora visual system: a crisp light surface palette, deep slate typography, a blue accent, custom GTK 3 and GTK 4/libadwaita styling, a matching GNOME Shell theme, and a complete Windows 11-inspired icon theme with light/dark variants and Windows 11-style window controls. GNOME Tweaks and Extension Manager remain available for user customization. Dash to Panel replaces Ubuntu Dock with a persistent, full-width bottom taskbar: ArcMenu Start and pinned/running app icons centered together, with date and system indicators at right.
 
 The visual style is implemented with GNOME Shell extensions and GTK themes; it does not replace GNOME with KDE or bundle proprietary Microsoft system assets. See [docs/THEMING.md](docs/THEMING.md) for components, pinned source revisions and license details.
+
+SbeamOS core desktop applications follow the [Rust + GTK 4 technology standard](docs/TECHNOLOGY.md).
+
+## Sbeam Center
+
+SbeamOS includes **Sbeam Center**, its unified system dashboard. It provides live CPU, memory, root filesystem and (when exposed by the graphics driver) GPU utilization, with two-second refreshes. Quick actions open GNOME Settings, System Monitor, Disks and the terminal. The app is pinned to the default taskbar and is a native **Rust + GTK 4** application. It reuses GNOME system utilities rather than replacing their mature settings interfaces. Rust + GTK 4 is the official technology standard for SbeamOS core desktop applications.
 
 ## SSH and login banner
 
@@ -36,7 +42,7 @@ sudo ./build-iso.sh
 
 `download.sh` creates the Ubuntu RootFS with debootstrap. `chroot.sh` installs
 and configures the SbeamOS system, kernel, GNOME desktop, Google Chrome Stable,
-everyday desktop applications, Calamares and the dedicated Dracut Live initramfs.
+everyday desktop applications, Sbeam Center, Calamares and the dedicated Dracut Live initramfs.
 `build-iso.sh` creates a SquashFS root image and invokes GRUB to produce a
 hybrid BIOS/UEFI ISO.
 
@@ -71,6 +77,8 @@ separately before being treated as supported.
 - **Downloads:** Transmission GTK.
 - **Existing GNOME utilities:** Calculator, Text Editor, Loupe, Disks and
   System Monitor.
+- **System dashboard:** Sbeam Center with live CPU, memory, storage and
+  available GPU metrics plus quick access to system tools.
 
 The application modules use Ubuntu's Resolute APT archive wherever possible.
 Google Chrome is downloaded from Google's official Debian package endpoint.

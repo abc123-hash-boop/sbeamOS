@@ -235,3 +235,45 @@ windowcontrols button:hover { background: alpha(currentColor, 0.10); }
 windowcontrols button.close:hover { background: #c42b1c; color: #ffffff; }
 GTK4CONTROLS
 chmod 0644 /etc/skel/.config/gtk-4.0/gtk.css
+
+# SbeamOS status glyphs: compact Windows 11-inspired Wi-Fi and battery icons.
+# Symbolic SVGs use currentColor so they remain legible in both shell palettes.
+for variant in "$ICON_THEME_NAME" "$ICON_THEME_NAME-dark"; do
+  status_dir="/usr/share/icons/$variant/scalable/status"
+  install -d -m 0755 "$status_dir"
+  for level in none weak ok good excellent; do
+    case "$level" in
+      none) arcs='' ;;
+      weak) arcs='<path d="M5.2 9.2a4.1 4.1 0 0 1 5.6 0"/>' ;;
+      ok) arcs='<path d="M3.3 7.4a7 7 0 0 1 9.4 0M5.2 9.2a4.1 4.1 0 0 1 5.6 0"/>' ;;
+      good) arcs='<path d="M1.5 5.5a9.7 9.7 0 0 1 13 0M3.3 7.4a7 7 0 0 1 9.4 0M5.2 9.2a4.1 4.1 0 0 1 5.6 0"/>' ;;
+      excellent) arcs='<path d="M1.5 5.5a9.7 9.7 0 0 1 13 0M3.3 7.4a7 7 0 0 1 9.4 0M5.2 9.2a4.1 4.1 0 0 1 5.6 0"/>' ;;
+    esac
+    dot=''
+    [[ "$level" == none ]] || dot='<circle cx="8" cy="12.2" r="1" fill="currentColor" stroke="none"/>'
+    cat > "$status_dir/network-wireless-signal-${level}-symbolic.svg" <<SVG
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round">$arcs</g>$dot</svg>
+SVG
+  done
+  cat > "$status_dir/network-wired-symbolic.svg" <<'SVG'
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="2.2" width="11.6" height="7.1" rx="1.8"/><path d="M5.2 9.3v2.1h5.6V9.3M8 11.4v2.4M5.5 5.7h.1m2.4 0h.1m2.4 0h.1"/></g></svg>
+SVG
+  for percent in 0 10 20 30 40 50 60 70 80 90 100; do
+    fill=$((percent * 8 / 100))
+    cat > "$status_dir/battery-level-${percent}-symbolic.svg" <<SVG
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><rect x="1.4" y="4" width="12" height="8" rx="1.7"/><path d="M13.4 6.3h1.2v3.4h-1.2"/></g><rect x="3" y="5.6" width="$fill" height="4.8" rx=".65" fill="currentColor"/></svg>
+SVG
+  done
+  for icon in battery-full-charged-symbolic battery-good-charging-symbolic battery-caution-symbolic battery-low-symbolic; do
+    case "$icon" in
+      battery-full-charged-symbolic) level=100 ;;
+      battery-good-charging-symbolic) level=70 ;;
+      battery-caution-symbolic) level=20 ;;
+      battery-low-symbolic) level=10 ;;
+    esac
+    cat > "$status_dir/$icon.svg" <<SVG
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><rect x="1.4" y="4" width="12" height="8" rx="1.7"/><path d="M13.4 6.3h1.2v3.4h-1.2"/></g><rect x="3" y="5.6" width="$((level * 8 / 100))" height="4.8" rx=".65" fill="currentColor"/></svg>
+SVG
+  done
+  gtk-update-icon-cache --force "/usr/share/icons/$variant"
+done
