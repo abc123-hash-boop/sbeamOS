@@ -7,7 +7,7 @@ set -Eeuo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 ROOTFS="$SCRIPT_DIR/rootfs"
 ISO_CONFIG="$SCRIPT_DIR/scripts/iso/grub.cfg"
-BUILD_DIR="$SCRIPT_DIR/build"
+BUILD_DIR="${SBEAMOS_BUILD_DIR:-$SCRIPT_DIR/build}"
 VERSION_FILE="$SCRIPT_DIR/VERSION"
 [[ -s "$VERSION_FILE" ]] || { printf '[ERROR] SbeamOS VERSION file is missing: %s\n' "$VERSION_FILE" >&2; exit 1; }
 BUILD_VERSION="$(< "$VERSION_FILE")"
