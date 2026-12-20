@@ -24,11 +24,16 @@ printf '%s  %s\n' "$STORE_SHA256" "$WORK_DIR/$STORE_DEB" | sha256sum --check --s
   || die "Sbeam Store package checksum verification failed."
 
 log "Installing Sbeam Store and its runtime dependencies (including Flatpak and PolicyKit)..."
-apt-get install --yes --no-install-recommends "$WORK_DIR/$STORE_DEB"
+# Do not let the package post-install hook connect to the build host's system
+# D-Bus socket, which is visible through the chroot /run bind mount. The hook
+# may warn that Flathub setup was deferred; a first-boot unit configures it on
+# the actual SbeamOS system bus.
+DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/sbeamos-no-system-bus \
+  apt-get install --yes --no-install-recommends "$WORK_DIR/$STORE_DEB"
 
-log "Configuring the system-wide Flathub remote..."
-flatpak remote-add --system --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-flatpak remotes --system --columns=name,url | grep -q '^flathub[[:space:]]' \
-  || die "The Flathub system remote was not registered successfully."
+log "Installing the first-boot system-wide Flathub setup unit..."
+install -D -m 0644 "$(dirname "$0")/systemd/sbeamos-flathub-setup.service" \
+  /etc/systemd/system/sbeamos-flathub-setup.service
+systemctl enable sbeamos-flathub-setup.service
 
-log "Sbeam Store and system-wide Flatpak support installed."
+log "Sbeam Store and Flatpak installed; Flathub will be registered on first boot."

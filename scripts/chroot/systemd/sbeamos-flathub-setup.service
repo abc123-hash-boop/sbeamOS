@@ -1,0 +1,18 @@
+[Unit]
+Description=Configure the system-wide Flathub remote for SbeamOS
+Wants=network-online.target
+After=network-online.target dbus.service
+Before=gdm.service
+ConditionPathExists=!/var/lib/sbeamos/flathub-configured
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flatpak remote-add --system --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+ExecStartPost=/usr/bin/install -D -m 0644 /dev/null /var/lib/sbeamos/flathub-configured
+RemainAfterExit=yes
+Restart=on-failure
+RestartSec=30s
+
+[Install]
+WantedBy=multi-user.target
