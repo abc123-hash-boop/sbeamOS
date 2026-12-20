@@ -1,8 +1,8 @@
 # SbeamOS
 
-SbeamOS alpha-8 is an Ubuntu 26.04 (Resolute)-based Linux desktop distribution project.
+SbeamOS alpha-9 is an Ubuntu 26.04 (Resolute)-based Linux desktop distribution project.
 The SbeamOS release identifier is maintained in the root `VERSION` file; the
-current release candidate is alpha-8.
+current release candidate is alpha-9.
 The current build targets amd64 PCs and uses GNOME, systemd, Dracut, SquashFS,
 OverlayFS and GRUB for its Live environment. Casper is not part of the Live
 boot design.
@@ -80,6 +80,8 @@ separately before being treated as supported.
 - **System dashboard:** Sbeam Center with live CPU, memory, storage and
   available GPU metrics plus quick access to system tools.
 
+- **Software management:** Sbeam Store, preinstalled and pinned to the taskbar and Start menu, with APT and system-wide Flathub support.
+
 The application modules use Ubuntu's Resolute APT archive wherever possible.
 Google Chrome is downloaded from Google's official Debian package endpoint.
 Optional creative, development and gaming software is intentionally not part
@@ -107,3 +109,9 @@ the PNG files in `scripts/chroot/wallpapers/` before running `chroot.sh`.
 No repository-wide license has been declared yet. Unless a file states
 otherwise, do not assume that the contents are available for unrestricted
 reuse or redistribution.
+
+## Sbeam Store and Flatpak
+
+The SbeamOS image build installs Sbeam Store from its signed-by-checksum GitHub Release Debian asset. The package supplies the native Store application, desktop launcher and runtime dependencies, including Flatpak and PolicyKit. The image build registers Flathub as a **system-wide** Flatpak remote (`flatpak remotes --system`); Flatpak applications are installed into the shared system installation rather than a per-user Flatpak installation. The current Store release asset is amd64, so the image integration explicitly checks the build architecture and fails rather than silently omitting the Store on another architecture.
+
+After installation, launch **Sbeam Store** from the applications menu to browse APT and Flathub applications. Flatpak install, remove and update operations request administrator authorization through PolicyKit.

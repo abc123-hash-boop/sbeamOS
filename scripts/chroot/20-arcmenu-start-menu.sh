@@ -131,7 +131,7 @@ position-in-panel='Center'
 eleven-show-frequent-apps=true
 show-user-avatar=true
 searchbar-default-top-location='Top'
-pinned-apps=[{'id': 'google-chrome.desktop'}, {'id': 'org.gnome.Nautilus.desktop'}, {'id': 'org.gnome.Ptyxis.desktop'}, {'id': 'org.gnome.Settings.desktop'}, {'id': 'org.gnome.Calculator.desktop'}, {'id': 'org.gnome.TextEditor.desktop'}, {'id': 'org.gnome.Loupe.desktop'}]
+pinned-apps=[{'id': 'google-chrome.desktop'}, {'id': 'org.sbeamos.Store.desktop'}, {'id': 'org.gnome.Nautilus.desktop'}, {'id': 'org.gnome.Ptyxis.desktop'}, {'id': 'org.gnome.Settings.desktop'}, {'id': 'org.gnome.Calculator.desktop'}, {'id': 'org.gnome.TextEditor.desktop'}, {'id': 'org.gnome.Loupe.desktop'}]
 eleven-layout-extra-shortcuts=[{'id': 'org.gnome.Nautilus.desktop'}, {'id': 'org.gnome.Ptyxis.desktop'}, {'id': 'org.gnome.Settings.desktop'}]
 DCONF
 

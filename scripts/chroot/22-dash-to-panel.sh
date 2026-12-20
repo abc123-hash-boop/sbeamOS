@@ -48,7 +48,7 @@ install -d -m 0755 /etc/dconf/db/local.d
 cat > /etc/dconf/db/local.d/02-sbeamos-taskbar <<'DCONF'
 [org/gnome/shell]
 enabled-extensions=['dash-to-panel@jderose9.github.com', 'ding@rastersoft.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'arcmenu@arcmenu.com', 'sbeamos-theme-sync@sbeamos.org']
-favorite-apps=['google-chrome.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Ptyxis.desktop', 'org.sbeamos.Center.desktop', 'org.gnome.Settings.desktop', 'org.gnome.Calculator.desktop']
+favorite-apps=['google-chrome.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Ptyxis.desktop', 'org.sbeamos.Center.desktop', 'org.sbeamos.Store.desktop', 'org.gnome.Settings.desktop', 'org.gnome.Calculator.desktop']
 
 [org/gnome/shell/extensions/dash-to-panel]
 panel-position='BOTTOM'
